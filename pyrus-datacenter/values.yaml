@@ -125,7 +125,7 @@ containersRepo:
 infraContainersRepo:
 
 tagsContainers:
-  All: 1.27.1
+  All: 1.28.0
 
 devExpectedDbVersion:
 
@@ -759,6 +759,7 @@ versionUpgradeHistory1121:
   - 1.26.1
   - 1.27.0
   - 1.27.1
+  - 1.28.0
 
 versionUpgradeHistoryDev:
 
@@ -872,18 +873,17 @@ clickhouse:
           ip: "10.0.0.0/8"
         grants:
           query:
+          - GRANT SELECT ON public.* WITH GRANT OPTION
           - >-
-            GRANT SHOW,
-            SELECT,
-            INSERT,
-            ALTER,
-            CREATE TABLE,
-            CREATE VIEW ON public.*,
-            CREATE USER ON *.*,
-            CLUSTER ON *.*,
-            SELECT ON system.tables,
-            CREATE ROW POLICY ON public.* WITH GRANT OPTION
+            GRANT INSERT, ALTER TABLE, CREATE TABLE, DROP TABLE, OPTIMIZE,
+            SYSTEM SYNC REPLICA, CREATE ROW POLICY, DROP ROW POLICY ON public.*
           - GRANT CREATE DATABASE ON public.*
+          - GRANT CREATE USER, ALTER USER ON *.*
+          - GRANT CLUSTER, REMOTE ON *.*
+          - >-
+            GRANT SELECT ON system.one, SELECT ON system.tables,
+            SELECT ON system.replicas, SELECT ON system.parts,
+            SELECT ON system.disks
 
     resources:
       requests:
