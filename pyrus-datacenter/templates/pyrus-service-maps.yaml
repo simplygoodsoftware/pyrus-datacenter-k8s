@@ -26,6 +26,7 @@ spec:
     protocol: TCP
   selector:
     app.kubernetes.io/name: nats
+    app.kubernetes.io/component: nats
 {{- end }}
 ---
 {{- if not .Values.postgresql.enabledHA }}
